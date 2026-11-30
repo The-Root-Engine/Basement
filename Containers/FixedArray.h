@@ -160,6 +160,10 @@ public:
         return RemovedCount;
     }
     
+    bool IsValidIndex(const uint32 Index) const { return Index < Num(); }
+    
+    // -----------------------------------------
+    
     /* */ T& operator[](const uint32 InIndex) /* */ { return DataRaw[InIndex]; }
     const T& operator[](const uint32 InIndex) const { return DataRaw[InIndex]; }
     
