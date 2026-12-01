@@ -46,7 +46,7 @@ public:
         
         const int64 FileSize = DataPtr->Num();
         
-        if (SeekPointer >= FileSize)
+        if(SeekPointer >= FileSize)
         {
             OutBytesRead = 0;
             return true;
@@ -85,10 +85,10 @@ public:
     
     bool Seek(const int64 Offset, const bool bFromEnd = false) const
     {
-        if (!IsValid()) return false;
+        if(!IsValid()) return false;
 
         int64 NewPosition = 0;
-        if (bFromEnd)
+        if(bFromEnd)
         {
             NewPosition = DataPtr->Num() + Offset;
         }
@@ -97,7 +97,7 @@ public:
             NewPosition = Offset;
         }
         
-        if (NewPosition < 0) return false;
+        if(NewPosition < 0) return false;
 
         SeekPointer = NewPosition;
         return true;

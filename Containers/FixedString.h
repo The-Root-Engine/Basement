@@ -43,7 +43,7 @@ public:
     
     TFixedString& operator=(TFixedString&& InOther) noexcept
     {
-        if (this == &InOther) return *this;
+        if(this == &InOther) return *this;
         
         Count = InOther.Count;
         memcpy(DataRaw, InOther.DataRaw, Count * sizeof(CharType));

@@ -145,7 +145,7 @@ std::string FMatrix4x4::ToString() const
     std::stringstream ss;
     ss << std::fixed << std::setprecision(2);
 
-    for (auto row : Rows)
+    for(auto row : Rows)
     {
         ss << "| "
            << std::setw(8) << row.X << " "

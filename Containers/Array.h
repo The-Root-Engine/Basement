@@ -14,7 +14,8 @@ class TArray
     
 public:
     constexpr TArray() : DataPtr(nullptr), Count(0), Capacity(0) {}
-    constexpr TArray(uint32 InNum) : DataPtr(nullptr), Count(0), Capacity(0) { SetNum(InNum); }
+    constexpr TArray(const uint32 InNum) : DataPtr(nullptr), Count(0), Capacity(0) { SetNum(InNum); }
+    constexpr TArray(std::initializer_list<T> InList) : DataPtr(nullptr), Count(0), Capacity(0) { AssignFromList(InList); }
     ~TArray() { Empty(); if(DataPtr) AllocatorInstance.Free(DataPtr); }
     
     TArray(const TArray& InOther) : DataPtr(nullptr), Count(0), Capacity(0), AllocatorInstance(InOther.AllocatorInstance)
@@ -98,6 +99,13 @@ public:
         InOther.Count    = 0;
         InOther.Capacity = 0;
         
+        return *this;
+    }
+    
+    TArray& operator=(std::initializer_list<T> InList)
+    {
+        Empty();
+        AssignFromList(InList);
         return *this;
     }
     
@@ -233,4 +241,18 @@ private:
     uint32 Count = 0;
     uint32 Capacity = 0;
     FAllocatorInstance AllocatorInstance;
+    
+    void AssignFromList(std::initializer_list<T> InList)
+    {
+        const uint32 ListSize = static_cast<uint32>(InList.size());
+        if(ListSize <= 0) return;
+        
+        Reserve(ListSize);
+        
+        for(const T& Item : InList)
+        {
+            new(DataPtr + Count) T(Item);
+            ++Count;
+        }
+    }
 };
