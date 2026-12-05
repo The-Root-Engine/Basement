@@ -57,8 +57,8 @@ private:
         uintptr_t Address = reinterpret_cast<uintptr_t>(&GCrashHandlerContext);
         
         static char Args[33];
-        for(int32 i = 15; i >= 0 ; --i) { Args[i] = (PID     & 0x0F) + 'A'; PID     >>= 4; }
-        for(int32 i = 31; i >= 16; --i) { Args[i] = (Address & 0x0F) + 'A'; Address >>= 4; }
+        for(int32 i = 15; i >= 0 ; --i) { Args[i] = static_cast<char>((PID     & 0x0F) + 'A'); PID     >>= 4; }
+        for(int32 i = 31; i >= 16; --i) { Args[i] = static_cast<char>((Address & 0x0F) + 'A'); Address >>= 4; }
         Args[32] = '\0';
         
         STARTUPINFOA Si = { sizeof(Si) };
