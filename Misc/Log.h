@@ -11,23 +11,17 @@
 
 #define ROOT_ENGINE_BASEMENT_LOG_BUFFER_SIZE 256
 
+#ifndef RE_LOG_ENABLED
+#define RE_LOG_ENABLED RE_BUILD_DEBUG
+#endif
+
+#if RE_LOG_ENABLED
 enum class ELogLevel : uint8
 {
     Log     = 0,
     Warning = 1,
     Error   = 2,
-    Fatal   = 3,
-    
-    MAX
-};
-
-struct FLogString
-{
-    const char* Message;
-    FSourceLocation SourceLocation;
-    
-    constexpr FLogString(const char* InStr, const FSourceLocation& InSourceLocation = FSourceLocation::Current()) noexcept
-        : Message(InStr), SourceLocation(InSourceLocation) {}
+    Fatal   = 3
 };
 
 struct alignas(64) FLogBufferCard
@@ -75,57 +69,58 @@ struct GLog
 {
     
 public:
-    static constexpr ELogLevel MinLogLevel = ELogLevel::Log;
-    
 #if defined(__RESHARPER__)
-    [[jetbrains::format(printf, 1, 2)]]
+    [[jetbrains::format(printf, 2, 3)]]
 #endif
-    static void Log(FLogString InLogString, ...)
+    static void Log(const FSourceLocation& InSourceLocation, const char* InFormat, ...)
     {
-        if constexpr (ELogLevel::Log < MinLogLevel) return;
-        
         va_list Args;
-        va_start(Args, InLogString);
-        GLogBuffer::Push(ELogLevel::Log, InLogString.SourceLocation, InLogString.Message, Args);
+        va_start(Args, InFormat);
+        GLogBuffer::Push(ELogLevel::Log, InSourceLocation, InFormat, Args);
         va_end(Args);
     }
     
 #if defined(__RESHARPER__)
-    [[jetbrains::format(printf, 1, 2)]]
+    [[jetbrains::format(printf, 2, 3)]]
 #endif
-    static void Warning(FLogString InLogString, ...)
+    static void Warning(const FSourceLocation& InSourceLocation, const char* InFormat, ...)
     {
-        if constexpr (ELogLevel::Warning < MinLogLevel) return;
-        
         va_list Args;
-        va_start(Args, InLogString);
-        GLogBuffer::Push(ELogLevel::Warning, InLogString.SourceLocation, InLogString.Message, Args);
+        va_start(Args, InFormat);
+        GLogBuffer::Push(ELogLevel::Warning, InSourceLocation, InFormat, Args);
         va_end(Args);
     }
     
 #if defined(__RESHARPER__)
-    [[jetbrains::format(printf, 1, 2)]]
+    [[jetbrains::format(printf, 2, 3)]]
 #endif
-    static void Error(FLogString InLogString, ...)
+    static void Error(const FSourceLocation& InSourceLocation, const char* InFormat, ...)
     {
-        if constexpr (ELogLevel::Error < MinLogLevel) return;
-        
         va_list Args;
-        va_start(Args, InLogString);
-        GLogBuffer::Push(ELogLevel::Error, InLogString.SourceLocation, InLogString.Message, Args);
+        va_start(Args, InFormat);
+        GLogBuffer::Push(ELogLevel::Error, InSourceLocation, InFormat, Args);
         va_end(Args);
     }
     
 #if defined(__RESHARPER__)
-    [[jetbrains::format(printf, 1, 2)]]
+    [[jetbrains::format(printf, 2, 3)]]
 #endif
-    static void Fatal(FLogString InLogString, ...)
+    static void Fatal(const FSourceLocation& InSourceLocation, const char* InFormat, ...)
     {
-        if constexpr (ELogLevel::Fatal < MinLogLevel) return;
-        
         va_list Args;
-        va_start(Args, InLogString);
-        GLogBuffer::Push(ELogLevel::Fatal, InLogString.SourceLocation, InLogString.Message, Args);
+        va_start(Args, InFormat);
+        GLogBuffer::Push(ELogLevel::Fatal, InSourceLocation, InFormat, Args);
         va_end(Args);
     }
 };
+
+#define RE_LOG_LOG(Format, ...) GLog::Log(FSourceLocation::Current(), Format, ##__VA_ARGS__)
+#define RE_LOG_WARNING(Format, ...) GLog::Warning(FSourceLocation::Current(), Format, ##__VA_ARGS__)
+#define RE_LOG_ERROR(Format, ...) GLog::Error(FSourceLocation::Current(), Format, ##__VA_ARGS__)
+#define RE_LOG_FATAL(Format, ...) GLog::Fatal(FSourceLocation::Current(), Format, ##__VA_ARGS__)
+#else
+#define RE_LOG_LOG(Format, ...) do { } while(false)
+#define RE_LOG_WARNING(Format, ...) do { } while(false)
+#define RE_LOG_ERROR(Format, ...) do { } while(false)
+#define RE_LOG_FATAL(Format, ...) do { } while(false)
+#endif

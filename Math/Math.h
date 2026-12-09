@@ -25,6 +25,7 @@ public:
     static bool constexpr IsNearlyEqual(const float InA, const float InB, const float InTolerance = FMathConstants::Epsilon) { return IsNearlyZero(InA - InB, InTolerance); }
 	
     static float Sqrt(float InF);
+	static float InvSqrt(float InF);
     static float Floor(float InF);
     static float Ceil(float InF);
 	

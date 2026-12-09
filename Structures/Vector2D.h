@@ -12,7 +12,7 @@ struct TVector2D
 public:
     T X;
     T Y;
-    using ScalarType = T;
+    // using ScalarType = T;
     
     constexpr TVector2D() : X(0), Y(0) {}
     explicit constexpr TVector2D(const T InF) : X(InF), Y(InF) {}
@@ -39,9 +39,6 @@ public:
     constexpr TVector2D& operator-=(const T InScalar) { *this = *this - InScalar; return *this; }
     constexpr TVector2D& operator*=(const T InScalar) { *this = *this * InScalar; return *this; }
     constexpr TVector2D& operator/=(const T InScalar) { *this = *this / InScalar; return *this; }
-    
-    TVector2D Floor() const { return TVector2D(FMath::Floor(X), FMath::Floor(Y)); }
-    TVector2D Ceil () const { return TVector2D(FMath::Ceil (X), FMath::Ceil (Y)); }
     
     static const TVector2D ZeroVector;
     static const TVector2D OneVector;

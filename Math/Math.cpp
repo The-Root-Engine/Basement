@@ -4,7 +4,8 @@
 
 #include <cmath>
 
-float FMath::Sqrt(const float InF)  { return sqrt(InF); }
+float FMath::Sqrt(const float InF) { return sqrt(InF); }
+float FMath::InvSqrt(const float InF) { return 1.f / sqrt(InF); }
 float FMath::Floor(const float InF) { return floor(InF); }
 float FMath::Ceil(const float InF) { return ceil(InF); }
 

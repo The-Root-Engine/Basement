@@ -9,33 +9,31 @@ struct FMathGeometry
     
 public:
 	template<typename T>
-	static constexpr T DistanceSquared(const TVector2D<T>& InF)
-	{
-		return (InF.X * InF.X) + (InF.Y * InF.Y);
-	}
+	static constexpr T DistanceSquared(const TVector2D<T>& InF) { return (InF.X * InF.X) + (InF.Y * InF.Y); }
 	
 	template<typename T>
-	static T Distance(const TVector2D<T>& InF)
-	{
-		return FMath::Sqrt(DistanceSquared(InF));
-	}
+	static constexpr T DistanceSquared(const TVector2D<T>& InA, const TVector2D<T>& InB) { return DistanceSquared(InA - InB); }
 	
 	template<typename T>
-	static constexpr T DistanceSquared(const TVector2D<T>& InA, const TVector2D<T>& InB)
-	{
-		return DistanceSquared(InA - InB);
-	}
+	static T Distance(const TVector2D<T>& InF) { return FMath::Sqrt(DistanceSquared(InF)); }
 	
 	template<typename T>
-	static T Distance(const TVector2D<T>& InA, const TVector2D<T>& InB)
-	{
-		return FMath::Sqrt(DistanceSquared(InA, InB));
-	}
+	static T Distance(const TVector2D<T>& InA, const TVector2D<T>& InB) { return FMath::Sqrt(DistanceSquared(InA, InB)); }
 	
 	template<typename T>
-	static constexpr T Dot(const TVector2D<T>& InA, const TVector2D<T>& InB)
+	static constexpr T Dot(const TVector2D<T>& InA, const TVector2D<T>& InB) { return (InA.X * InB.X) + (InA.Y * InB.Y); }
+	
+	template<typename T>
+	static constexpr bool IsNearlyZero(const TVector2D<T>& InF, T InTolerance = FMathConstants::Epsilon) { return FMath::IsNearlyZero(InF.X, InTolerance) && FMath::IsNearlyZero(InF.Y, InTolerance); }
+	
+	template<typename T>
+	static TVector2D<T> GetSafeNormal(const TVector2D<T>& InF, T InTolerance = FMathConstants::Epsilon)
 	{
-		return (InA.X * InB.X) + (InA.Y * InB.Y);
+		const T DistanceSquare = DistanceSquared(InF);
+		
+		// if(DistanceSquare == T(1)) return InF;
+		if(DistanceSquare < InTolerance) return TVector2D<T>::ZeroVector;
+		return InF * FMath::InvSqrt(DistanceSquare);
 	}
 	
 	template<typename T>

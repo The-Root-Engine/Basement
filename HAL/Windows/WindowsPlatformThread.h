@@ -3,12 +3,11 @@
 #pragma once
 
 #include "../../Aliases/Common.h"
+#include "../../Aliases/PlatformThread.h"
 #include "../../HAL/PlatformDebug.h"
 #include "../../Macros/Assertion.h"
 
 #include <windows.h>
-
-using FPlatformThreadFunc = uint32(*)(void* InUserData);
 
 struct FWindowsPlatformThread
 {
@@ -73,9 +72,14 @@ public:
     }
     
     static uint32 GetCurrentThreadID() { return static_cast<uint32>(::GetCurrentThreadId()); }
+    
+    static void InitializeMainThread() { MainThreadID = GetCurrentThreadID(); }
+    static uint32 GetMainThreadID() { return MainThreadID; }
+    static bool IsInMainThread() { return GetCurrentThreadID() == MainThreadID; }
 
 private:
     HANDLE Handle = nullptr;
+    inline static uint32 MainThreadID = 0;
     
     struct FThreadBootstrap
     {
