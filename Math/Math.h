@@ -4,6 +4,8 @@
 
 #include "MathConstants.h"
 
+#include <cmath>
+
 template<typename T>
 struct TVector2D;
 
@@ -17,24 +19,23 @@ public:
     template<typename T> static constexpr T Max3(const T InA, const T InB, const T InC) { return Max(Max(InA, InB), InC); }
     template<typename T> static constexpr T Clamp(const T InValue, const T InMin, const T InMax) { return Min(Max(InValue, InMin), InMax); }
     template<typename T> static constexpr T Abs(const T InF) { return InF < 0 ? -InF : InF; }
-    
-	template<typename T, typename U> 
-	static constexpr T Lerp(const T InA, const T InB, const U InAlpha) { return T(U(InA) + U(InB - InA) * InAlpha); }
+	
+	template<typename T, typename U> static constexpr T Lerp(const T InA, const T InB, const U InAlpha) { return T(U(InA) + U(InB - InA) * InAlpha); }
+	
+    static float Sqrt(const float InF) { return sqrt(InF); }
+	static float InvSqrt(const float InF) { return 1.f / sqrt(InF); }
+    static float Floor(const float InF) { return floor(InF); }
+    static float Ceil(const float InF) { return ceil(InF); }
+	
+	static float Sin(const float InRadians) { return sin(InRadians); }
+	static float Cos(const float InRadians) { return cos(InRadians); }
+	static float Tan(const float InRadians) { return tan(InRadians); }
+	static float Asin(const float InF) { return asin(Clamp(InF, -1.f, 1.f)); }
+	static float Acos(const float InF) { return acos(Clamp(InF, -1.f, 1.f)); }
+	static float Atan2(const float InY, const float InX) { return atan2(InY, InX); }
 	
     static bool constexpr IsNearlyZero(const float InF, const float InTolerance = FMathConstants::Epsilon) { return (InF > -InTolerance) && (InF < InTolerance); }
     static bool constexpr IsNearlyEqual(const float InA, const float InB, const float InTolerance = FMathConstants::Epsilon) { return IsNearlyZero(InA - InB, InTolerance); }
-	
-    static float Sqrt(float InF);
-	static float InvSqrt(float InF);
-    static float Floor(float InF);
-    static float Ceil(float InF);
-	
-    static float Sin(float InRadians);
-    static float Cos(float InRadians);
-    static float Tan(float InRadians);
-    static float Asin(float InF);
-    static float Acos(float InF);
-    static float Atan2(float InY, float InX);
 	
     static constexpr float RadiansToDegrees(const float InRadians) { return InRadians * FMathConstants::RadToDeg; }
     static constexpr float DegreesToRadians(const float InDegrees) { return InDegrees * FMathConstants::DegToRad; }

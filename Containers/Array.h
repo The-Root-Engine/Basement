@@ -7,9 +7,10 @@
 
 #include <cstring>
 #include <new>
+#include <initializer_list>
 
 template<typename T, typename FAllocator = FDefaultAllocator>
-class TArray
+struct TArray
 {
     
 public:

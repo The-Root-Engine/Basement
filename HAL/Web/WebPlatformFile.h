@@ -6,23 +6,23 @@
 #include "../../Containers/Array.h"
 #include "../../Math/Math.h"
 
-struct FRamPlatformFile
+struct FWebPlatformFile
 {
     
 public:
-    explicit FRamPlatformFile(TArray<uint8>* InDataPtr) : DataPtr(InDataPtr), SeekPointer(0) {}
-    ~FRamPlatformFile() = default;
+    explicit FWebPlatformFile(TArray<uint8>* InDataPtr) : DataPtr(InDataPtr), SeekPointer(0) {}
+    ~FWebPlatformFile() = default;
     
-    FRamPlatformFile(const FRamPlatformFile&) = delete;
-    FRamPlatformFile& operator=(const FRamPlatformFile&) = delete;
+    FWebPlatformFile(const FWebPlatformFile&) = delete;
+    FWebPlatformFile& operator=(const FWebPlatformFile&) = delete;
     
-    FRamPlatformFile(FRamPlatformFile&& Other) noexcept : DataPtr(Other.DataPtr), SeekPointer(Other.SeekPointer)
+    FWebPlatformFile(FWebPlatformFile&& Other) noexcept : DataPtr(Other.DataPtr), SeekPointer(Other.SeekPointer)
     {
         Other.DataPtr = nullptr;
         Other.SeekPointer = 0;
     }
     
-    FRamPlatformFile& operator=(FRamPlatformFile&& Other) noexcept
+    FWebPlatformFile& operator=(FWebPlatformFile&& Other) noexcept
     {
         if(this == &Other) return *this;
         

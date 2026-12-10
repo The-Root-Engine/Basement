@@ -9,7 +9,7 @@
 #include "../../Containers/Pair.h"
 #include "../../Containers/Path.h"
 
-class FRamPlatformIO
+class FWebPlatformIO
 {
     
 public:

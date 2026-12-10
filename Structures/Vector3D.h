@@ -3,59 +3,123 @@
 #pragma once
 
 #include "../Aliases/Common.h"
-#include "../Containers/String.h"
-#include "Vector2D.h"
 
-struct FVector3D 
+template<typename T>
+struct TVector3D 
 {
-    float X, Y, Z;
-
-    explicit constexpr FVector3D()                                       : X(0), Y(0), Z(0) {}
-    explicit constexpr FVector3D(float InXYZ)                            : X(InXYZ), Y(InXYZ), Z(InXYZ) {}
-    explicit constexpr FVector3D(float InX, float InY)                   : X(InX), Y(InY), Z(0) {}
-    explicit constexpr FVector3D(const FVector2D& InXY)                  : X(InXY.X), Y(InXY.Y), Z(0) {}
-    explicit constexpr FVector3D(float InX, float InY, float InZ)        : X(InX), Y(InY), Z(InZ) {}
     
-    FVector3D operator+(const FVector3D& Other) const { return FVector3D(X + Other.X, Y + Other.Y, Z + Other.Z); }
-    FVector3D operator-(const FVector3D& Other) const { return FVector3D(X - Other.X, Y - Other.Y, Z - Other.Z); }
-    FVector3D operator*(const FVector3D& Other) const { return FVector3D(X * Other.X, Y * Other.Y, Z * Other.Z); }
-    FVector3D operator*(float Scalar)           const { return FVector3D(X * Scalar, Y * Scalar, Z * Scalar); }
-    FVector3D operator/(float Scalar)           const { return FVector3D(X / Scalar, Y / Scalar, Z / Scalar); }
-    FVector3D operator-()                       const { return FVector3D(-X, -Y, -Z); }
-
-    FVector2D XY() const { return FVector2D(X, Y); }
-    FVector2D YX() const { return FVector2D(Y, X); }
-    FVector2D XZ() const { return FVector2D(X, Z); }
-    FVector2D ZX() const { return FVector2D(Z, X); }
-    FVector2D YZ() const { return FVector2D(Y, Z); }
-    FVector2D ZY() const { return FVector2D(Z, Y); }
+public:
+    T X;
+    T Y;
+    T Z;
     
-    float LengthSquared() const { return X*X + Y*Y + Z*Z; }
-    float Length() const;
+    constexpr TVector3D() : X(0), Y(0), Z(0) {}
+    explicit constexpr TVector3D(const T InF) : X(InF), Y(InF), Z(InF) {}
+    explicit constexpr TVector3D(const T InX, const T InY, const T InZ) : X(InX), Y(InY), Z(InZ) {}
+    template<typename U> constexpr TVector3D(const TVector3D<U>& InOther) : X(static_cast<T>(InOther.X)), Y(static_cast<T>(InOther.Y)), Z(static_cast<T>(InOther.Z)) {}
     
-    static FVector3D Normalize(const FVector3D& V);
-    static FVector3D Cross(const FVector3D& A, const FVector3D& B);
+    constexpr TVector3D operator-() const { return TVector3D(-X, -Y, -Z); }
+    constexpr TVector3D operator+(const TVector3D& InOther) const { return TVector3D(X + InOther.X, Y + InOther.Y, Z + InOther.Z); }
+    constexpr TVector3D operator-(const TVector3D& InOther) const { return TVector3D(X - InOther.X, Y - InOther.Y, Z - InOther.Z); }
+    constexpr TVector3D operator*(const TVector3D& InOther) const { return TVector3D(X * InOther.X, Y * InOther.Y, Z * InOther.Z); }
+    constexpr TVector3D operator/(const TVector3D& InOther) const { return TVector3D(X / InOther.X, Y / InOther.Y, Z / InOther.Z); }
     
-    FVector3D GetSafeNormal() const { float len = Length(); return (len > 1e-6f) ? *this * (1.0f / len) : FVector3D{0}; }
-    static float Dot(const FVector3D& A, const FVector3D& B);
+    constexpr TVector3D operator+(const T InScalar) const { return TVector3D(X + InScalar, Y + InScalar, Z + InScalar); }
+    constexpr TVector3D operator-(const T InScalar) const { return TVector3D(X - InScalar, Y - InScalar, Z - InScalar); }
+    constexpr TVector3D operator*(const T InScalar) const { return TVector3D(X * InScalar, Y * InScalar, Z * InScalar); }
+    constexpr TVector3D operator/(const T InScalar) const { return TVector3D(X / InScalar, Y / InScalar, Z / InScalar); }
     
-    FString ToString() const;
+    constexpr TVector3D& operator+=(const TVector3D& InOther) { *this = *this + InOther; return *this; }
+    constexpr TVector3D& operator-=(const TVector3D& InOther) { *this = *this - InOther; return *this; }
+    constexpr TVector3D& operator*=(const TVector3D& InOther) { *this = *this * InOther; return *this; }
+    constexpr TVector3D& operator/=(const TVector3D& InOther) { *this = *this / InOther; return *this; }
     
-    static const FVector3D ForwardVector;
-    static const FVector3D RightVector;
-    static const FVector3D UpVector;
-    static const FVector3D BackwardVector;
-    static const FVector3D LeftVector;
-    static const FVector3D DownVector;
-    static const FVector3D ZeroVector;
-    static const FVector3D OneVector;
+    constexpr TVector3D& operator+=(const T InScalar) { *this = *this + InScalar; return *this; }
+    constexpr TVector3D& operator-=(const T InScalar) { *this = *this - InScalar; return *this; }
+    constexpr TVector3D& operator*=(const T InScalar) { *this = *this * InScalar; return *this; }
+    constexpr TVector3D& operator/=(const T InScalar) { *this = *this / InScalar; return *this; }
+    
+    static const TVector3D ZeroVector;
+    static const TVector3D OneVector;
+    
+    static const TVector3D UpVector;
+    static const TVector3D RightVector;
+    static const TVector3D ForwardVector;
+    static const TVector3D DownVector;
+    static const TVector3D LeftVector;
+    static const TVector3D BackwardVector;
 };
 
-inline constexpr FVector3D FVector3D::ForwardVector   = FVector3D( 1.f,  0.f,  0.f);
-inline constexpr FVector3D FVector3D::RightVector     = FVector3D( 0.f,  1.f,  0.f);
-inline constexpr FVector3D FVector3D::UpVector        = FVector3D( 0.f,  0.f,  1.f);
-inline constexpr FVector3D FVector3D::BackwardVector  = FVector3D(-1.f,  0.f,  0.f);
-inline constexpr FVector3D FVector3D::LeftVector      = FVector3D( 0.f, -1.f,  0.f);
-inline constexpr FVector3D FVector3D::DownVector      = FVector3D( 0.f,  0.f, -1.f);
-inline constexpr FVector3D FVector3D::ZeroVector      = FVector3D( 0.f,  0.f,  0.f);
-inline constexpr FVector3D FVector3D::OneVector       = FVector3D( 1.f,  1.f,  1.f);
+template<typename T> inline constexpr TVector3D<T> TVector3D<T>::ZeroVector     = TVector3D( 0,  0,  0);
+template<typename T> inline constexpr TVector3D<T> TVector3D<T>::OneVector      = TVector3D( 1,  1,  1);
+
+template<typename T> inline constexpr TVector3D<T> TVector3D<T>::UpVector       = TVector3D( 0, 0, 1);
+template<typename T> inline constexpr TVector3D<T> TVector3D<T>::RightVector    = TVector3D( 0, 1, 0);
+template<typename T> inline constexpr TVector3D<T> TVector3D<T>::ForwardVector  = TVector3D( 1, 0, 0);
+template<typename T> inline constexpr TVector3D<T> TVector3D<T>::DownVector     = TVector3D( 0, 0,-1);
+template<typename T> inline constexpr TVector3D<T> TVector3D<T>::LeftVector     = TVector3D( 0,-1, 0);
+template<typename T> inline constexpr TVector3D<T> TVector3D<T>::BackwardVector = TVector3D(-1, 0, 0);
+
+using FVector3DInt8   = TVector3D<int8  >;
+using FVector3DInt16  = TVector3D<int16 >;
+using FVector3DInt32  = TVector3D<int32 >;
+using FVector3DInt64  = TVector3D<int64 >;
+using FVector3DUint8  = TVector3D<uint8 >;
+using FVector3DUint16 = TVector3D<uint16>;
+using FVector3DUint32 = TVector3D<uint32>;
+using FVector3DUint64 = TVector3D<uint64>;
+using FVector3DFloat  = TVector3D<float >;
+using FVector3DDouble = TVector3D<double>;
+
+using FVector3D = FVector3DFloat;
+
+/*
+float LengthSquared() const { return X*X + Y*Y + Z*Z; }
+float Length() const;
+
+static TVector3D Normalize(const TVector3D& V);
+static TVector3D Cross(const TVector3D& A, const TVector3D& B);
+
+TVector3D GetSafeNormal() const { float len = Length(); return (len > 1e-6f) ? *this * (1.0f / len) : TVector3D{0}; }
+static float Dot(const TVector3D& A, const TVector3D& B);
+
+FString ToString() const;
+
+float TVector3D::Length() const
+{
+    return FMath::Sqrt(X*X + Y*Y);
+}
+
+TVector3D TVector3D::Normalize(const TVector3D& V)
+{
+    const float Len = FMath::Sqrt(V.X*V.X + V.Y*V.Y + V.Z*V.Z);
+    return TVector3D(V.X/Len, V.Y/Len, V.Z/Len);
+}
+
+float TVector3D::Dot(const TVector3D& A, const TVector3D& B)
+{
+    return A.X * B.X + A.Y*B.Y + A.Z*B.Z;
+}
+
+TVector3D TVector3D::Cross(const TVector3D& A, const TVector3D& B)
+{
+    return TVector3D(
+        A.Y * B.Z - A.Z * B.Y,
+        A.Z * B.X - A.X * B.Z,
+        A.X * B.Y - A.Y * B.X
+    );
+}
+
+std::string TVector3D::ToString() const
+{
+    std::stringstream ss;
+    ss << std::fixed << std::setprecision(2);
+
+    ss << "(X = " << std::setw(5) << X
+      << ", Y = " << std::setw(5) << Y
+      << ", Z = " << std::setw(5) << Z
+      << ")";
+
+    return ss.str();
+}
+*/

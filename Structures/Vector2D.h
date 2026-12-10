@@ -3,7 +3,6 @@
 #pragma once
 
 #include "../Aliases/Common.h"
-#include "../Math/Math.h"
 
 template<typename T>
 struct TVector2D
@@ -19,7 +18,7 @@ public:
     explicit constexpr TVector2D(const T InX, const T InY) : X(InX), Y(InY) {}
     template<typename U> constexpr TVector2D(const TVector2D<U>& InOther) : X(static_cast<T>(InOther.X)), Y(static_cast<T>(InOther.Y)) {}
     
-    constexpr TVector2D operator-() const { return { -X, -Y }; }
+    constexpr TVector2D operator-() const { return TVector2D(-X, -Y); }
     constexpr TVector2D operator+(const TVector2D& InOther) const { return TVector2D(X + InOther.X, Y + InOther.Y); }
     constexpr TVector2D operator-(const TVector2D& InOther) const { return TVector2D(X - InOther.X, Y - InOther.Y); }
     constexpr TVector2D operator*(const TVector2D& InOther) const { return TVector2D(X * InOther.X, Y * InOther.Y); }

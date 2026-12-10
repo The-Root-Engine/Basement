@@ -8,6 +8,9 @@
 #include "../../Macros/Assertion.h"
 
 #include <windows.h>
+#undef Yield
+
+#include <intrin.h>
 
 struct FWindowsPlatformThread
 {
@@ -72,14 +75,11 @@ public:
     }
     
     static uint32 GetCurrentThreadID() { return static_cast<uint32>(::GetCurrentThreadId()); }
-    
-    static void InitializeMainThread() { MainThreadID = GetCurrentThreadID(); }
-    static uint32 GetMainThreadID() { return MainThreadID; }
-    static bool IsInMainThread() { return GetCurrentThreadID() == MainThreadID; }
+    static void Yield() { ::SwitchToThread(); }
+    static void Pause() { YieldProcessor(); }
 
 private:
     HANDLE Handle = nullptr;
-    inline static uint32 MainThreadID = 0;
     
     struct FThreadBootstrap
     {

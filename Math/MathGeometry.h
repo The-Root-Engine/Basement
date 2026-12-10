@@ -2,6 +2,9 @@
 
 #pragma once
 
+#include "Math.h"
+#include "MathConstants.h"
+
 #include "../Structures/Vector2D.h"
 
 struct FMathGeometry

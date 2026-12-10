@@ -2,10 +2,19 @@
 
 #pragma once
 
-#if defined(_WIN32) || defined(_WIN64)
+#include "../Macros/Build.h"
+
+#if RE_BUILD_WINDOWS
     #include "Windows/WindowsPlatformDebug.h"
     using FPlatformDebug = FWindowsPlatformDebug;
-#else
+#endif
+
+#if RE_BUILD_LINUX
+    #include "Linux/LinuxPlatformDebug.h"
+    using FPlatformDebug = FLinuxPlatformDebug;
+#endif
+
+#if RE_BUILD_WEB
     #include "Web/WebPlatformDebug.h"
     using FPlatformDebug = FWebPlatformDebug;
 #endif

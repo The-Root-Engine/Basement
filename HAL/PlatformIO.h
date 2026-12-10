@@ -2,10 +2,19 @@
 
 #pragma once
 
-#if defined(_WIN32) || defined(_WIN64)
+#include "../Macros/Build.h"
+
+#if RE_BUILD_WINDOWS
     #include "Windows/WindowsPlatformIO.h"
     using FPlatformIO = FWindowsPlatformIO;
-#else
-    #include "Ram/RamPlatformIO.h"
-    using FPlatformIO = FRamPlatformIO;
+#endif
+
+// #if RE_BUILD_LINUX
+//     #include "Linux/LinuxPlatformIO.h"
+//     using FPlatformIO = FLinuxPlatformIO;
+// #endif
+
+#if RE_BUILD_WEB
+    #include "Web/WebPlatformIO.h"
+    using FPlatformIO = FWebPlatformIO;
 #endif
